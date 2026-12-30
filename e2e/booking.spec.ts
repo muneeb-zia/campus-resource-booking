@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const API = 'http://localhost:4000/api/v1';
+const API = `${process.env.E2E_API_URL ?? 'http://localhost:4000'}/api/v1`;
 const PASSWORD = 'pass1234'; // the test password published in the exam paper
 
 async function logIn(page: Page, username: string) {

@@ -5,8 +5,9 @@ Variant 0: resource = lab equipment, booking = loan, 409 rule = "Not enough unit
 
 | | |
 | --- | --- |
-| Live site | _added after deployment_ |
-| Health check | _added after deployment_ |
+| Live site | https://campus-resource-booking-rho.vercel.app |
+| Health check | https://campus-resource-booking-rho.vercel.app/api/health |
+| Live booking API | https://cui-booking-api.vercel.app/health |
 | Test users | `student1` / `pass1234` and `staff1` / `pass1234` |
 
 - **Web app** (this folder): Next.js 15 App Router, TypeScript, Tailwind CSS 4, TanStack Query 5, NextAuth 5, pino.
@@ -48,6 +49,14 @@ npm start
 | `npx playwright install chromium`, then `npm run test:e2e` | Playwright: log in as student1, book and see it in the list; the 409 message; `/staff` access |
 | `npm --prefix booking-api test` | The API contract, including 8 parallel requests for the last unit (needs the API running) |
 
+To run the Playwright tests against the live site, set the two addresses first:
+
+```powershell
+$env:E2E_BASE_URL = "https://campus-resource-booking-rho.vercel.app"
+$env:E2E_API_URL = "https://cui-booking-api.vercel.app"
+npm run test:e2e
+```
+
 ## Where each requirement is
 
 | Question | Where |
@@ -63,6 +72,7 @@ npm start
 | Q4 health check | `src/app/api/health/route.ts` |
 | Q4 correlation id | `src/middleware.ts`, `src/lib/logger.ts`, `src/lib/with-log.ts`, [evidence/logs.txt](evidence/logs.txt) |
 | Q4 footer on every page | `src/components/Footer.tsx` |
+| Live screenshots | [evidence/screenshots/](evidence/screenshots) |
 
 ## One request through the system
 
@@ -75,6 +85,11 @@ browser ──► middleware ──► Route Handler ──► booking API ─�
 
 The id is accepted from the caller only if it matches `[A-Za-z0-9._-]{1,64}`. Otherwise a new one is made, so nobody can
 write fake lines into the logs. ISR pages are rebuilt in the background, outside any request, so those lines have no id.
+
+## Deployment
+
+Two Vercel projects: the web app from this folder, and the API from `booking-api/` as one serverless function. The API
+uses a Neon PostgreSQL database.
 
 ## Environment variables
 
