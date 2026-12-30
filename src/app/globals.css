@@ -5,14 +5,16 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 @theme {
-  --color-paper: #f3f5f1;
+  /* COMSATS University Islamabad: purple ring and blue globe of the logo */
+  --color-cui: #45286f;
+  --color-paper: #f5f5fa;
   --color-panel: #ffffff;
-  --color-ink: #14211d;
-  --color-muted: #51605a;
-  --color-line: #d3dad4;
-  --color-brand: #0d5c4b;
-  --color-brand-dark: #094538;
-  --color-brand-soft: #e0eeea;
+  --color-ink: #1c1830;
+  --color-muted: #56546b;
+  --color-line: #d8d8e4;
+  --color-brand: #1b57a0;
+  --color-brand-dark: #143f78;
+  --color-brand-soft: #e3ecf8;
   --color-warn: #8a4b08;
   --color-warn-soft: #fdf0dc;
   --color-danger: #a3231a;
@@ -43,11 +45,14 @@
   .btn-primary {
     @apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark hover:text-white;
   }
+  .btn-on-dark {
+    @apply border-white/50 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white;
+  }
   .panel {
     @apply rounded-lg border border-line bg-panel;
   }
   .field {
-    @apply block min-h-10 w-full rounded-md border border-[#84928b] bg-panel px-3 text-base aria-invalid:border-danger sm:text-sm;
+    @apply block min-h-10 w-full rounded-md border border-[#84859a] bg-panel px-3 text-base aria-invalid:border-danger sm:text-sm;
   }
   .link {
     @apply font-medium text-brand underline underline-offset-4 hover:text-brand-dark;

@@ -8,7 +8,7 @@ export default function Footer() {
           <span className="font-semibold">{STUDENT.name}</span>{' '}
           <span className="ml-1 font-mono text-muted">{STUDENT.regNo}</span>
         </p>
-        <p className="text-muted">CSC337 Advanced Web Technologies, Lab Final</p>
+        <p className="text-muted">CSC337 Lab Final. Student coursework, not an official CUI website.</p>
       </div>
     </footer>
   );

@@ -43,5 +43,5 @@ export default function middleware(req: NextRequest) {
 
 export const config = {
   runtime: 'nodejs', // pino and the session code need Node.js, not the Edge runtime
-  matcher: ['/((?!_next/static|_next/image|icon.svg|favicon.ico).*)'],
+  matcher: ['/((?!_next/static|_next/image|icon.png|favicon.ico).*)'],
 };

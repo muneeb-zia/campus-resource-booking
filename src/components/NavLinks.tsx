@@ -28,7 +28,7 @@ export default function NavLinks() {
               key={href}
               href={href}
               aria-current={current ? 'page' : undefined}
-              className={`flex min-h-10 items-center rounded-md px-3 text-sm hover:bg-paper ${current ? 'bg-brand-soft font-semibold text-brand-dark' : ''}`}
+              className={`flex min-h-10 items-center rounded-md px-3 text-sm hover:bg-white/10 ${current ? 'bg-white/20 font-semibold' : ''}`}
             >
               {label}
             </Link>
@@ -38,16 +38,16 @@ export default function NavLinks() {
       <div className="ml-auto flex min-h-10 items-center gap-3 text-sm">
         {status === 'authenticated' && (
           <>
-            <span className="hidden text-muted sm:inline">
+            <span className="hidden text-white/85 sm:inline">
               {session.user.name} <span className="font-mono text-xs">({role})</span>
             </span>
-            <button type="button" className="btn" onClick={() => signOut({ redirectTo: '/' })}>
+            <button type="button" className="btn btn-on-dark" onClick={() => signOut({ redirectTo: '/' })}>
               Log out
             </button>
           </>
         )}
         {status === 'unauthenticated' && path !== '/login' && (
-          <Link href="/login" className="btn">
+          <Link href="/login" className="btn btn-on-dark">
             Log in
           </Link>
         )}
