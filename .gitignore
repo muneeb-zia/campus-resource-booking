@@ -1,0 +1,16 @@
+node_modules
+.next
+.vercel
+.pgdata
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+coverage
+*.log
+# The exam paper is not part of the submission
+CSC337 Lab Final Term Exam.docx
+~$*

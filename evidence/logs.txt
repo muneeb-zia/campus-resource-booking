@@ -1,0 +1,42 @@
+Correlation ID evidence. Muneeb Ur Rehman Zia, FA23-BCS-110
+
+=== Request 1: health check ===
+
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-110" http://localhost:3001/api/health
+
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-110
+content-type: application/json
+{"status":"healthy","uptime":117,"timestamp":"2026-12-30T20:12:46.488Z","dependencies":{"api":"up"}}
+
+$ grep exam-FA23-BCS-110 web.log        (Next.js: middleware, API client, Route Handler)
+
+{"level":30,"time":1798661566483,"service":"booking-web","correlationId":"exam-FA23-BCS-110","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":1798661566488,"service":"booking-web","correlationId":"exam-FA23-BCS-110","apiMethod":"GET","apiPath":"/health","apiStatus":200,"durationMs":2,"msg":"booking api call"}
+{"level":30,"time":1798661566490,"service":"booking-web","correlationId":"exam-FA23-BCS-110","method":"GET","path":"/api/health","status":200,"durationMs":4,"msg":"request completed"}
+
+$ grep exam-FA23-BCS-110 api.log        (booking API: the same id was passed on)
+
+{"level":30,"time":1798661566486,"service":"booking-api","correlationId":"exam-FA23-BCS-110","method":"GET","path":"/health","msg":"request received"}
+{"level":30,"time":1798661566488,"service":"booking-api","correlationId":"exam-FA23-BCS-110","method":"GET","path":"/health","status":200,"durationMs":1,"msg":"request completed"}
+
+=== Request 2: a logged-in student creates a loan ===
+
+$ curl -i -X POST -b cookies.txt -H "x-correlation-id: exam-FA23-BCS-110-loan" -H "Content-Type: application/json" -d '{"resourceId":2,"units":1}' http://localhost:3001/api/bookings
+
+HTTP/1.1 201 Created
+x-correlation-id: exam-FA23-BCS-110-loan
+content-type: application/json
+{"data":{"id":6,"resourceId":2,"resourceName":"Arduino Uno Starter Kit","labLocation":"Embedded Systems Lab","units":1,"status":"pending","createdAt":"2026-12-30T20:12:48.305Z","updatedAt":"2026-12-30T20:12:48.305Z","student":{"id":1,"name":"Student One","username":"student1"}}}
+
+$ grep exam-FA23-BCS-110-loan web.log
+
+{"level":30,"time":1798661568207,"service":"booking-web","correlationId":"exam-FA23-BCS-110-loan","method":"POST","path":"/api/bookings","msg":"request received"}
+{"level":30,"time":1798661568317,"service":"booking-web","correlationId":"exam-FA23-BCS-110-loan","apiMethod":"POST","apiPath":"/api/v1/bookings","apiStatus":201,"durationMs":19,"msg":"booking api call"}
+{"level":30,"time":1798661568317,"service":"booking-web","correlationId":"exam-FA23-BCS-110-loan","method":"POST","path":"/api/bookings","status":201,"durationMs":108,"msg":"request completed"}
+
+$ grep exam-FA23-BCS-110-loan api.log
+
+{"level":30,"time":1798661568303,"service":"booking-api","correlationId":"exam-FA23-BCS-110-loan","method":"POST","path":"/api/v1/bookings","msg":"request received"}
+{"level":30,"time":1798661568315,"service":"booking-api","correlationId":"exam-FA23-BCS-110-loan","event":"booking.created","bookingId":6,"resourceId":2,"units":1,"msg":"db: booking saved"}
+{"level":30,"time":1798661568316,"service":"booking-api","correlationId":"exam-FA23-BCS-110-loan","method":"POST","path":"/api/v1/bookings","status":201,"durationMs":13,"msg":"request completed"}
